@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+    "korad_ka3005p_cli",
+    "korad_ka3005p_control"
+]

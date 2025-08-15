@@ -1,0 +1,42 @@
+# ~/.local/share/bash-completion/korad_cli
+# Bash completion for korad_cli
+
+_korad_cli_completions()
+{
+    local cur prev opts
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+
+    opts="
+        identify
+        status
+        get-voltage
+        set-voltage
+        get-current
+        set-current
+        enable-output
+        disable-output
+        enable-beep
+        disable-beep
+        enable-ocp
+        disable-ocp
+        enable-ovp
+        disable-ovp
+        save
+        recall
+        enable-lock
+        disable-lock
+    "
+
+    case "${prev}" in
+        save|recall)
+            COMPREPLY=( $(compgen -W "1 2 3 4 5" -- "${cur}") )
+            return 0
+            ;;
+    esac
+
+    COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+}
+
+complete -F _korad_cli_completions korad_cli
